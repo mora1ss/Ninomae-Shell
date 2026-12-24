@@ -18,6 +18,11 @@ ContentPage {
             description: Translation.tr("It slides a little as you change workspace")
             option: "background.parallax.enableWorkspace"
         }
+        ConfigSwitch {
+            text: Translation.tr("Move wallpaper with workspaces")
+            description: Translation.tr("Slide the wallpaper when switching workspaces")
+            option: "background.parallax.enableWorkspace"
+        }
     }
     ContentSection {
         title: Translation.tr("Colours")
