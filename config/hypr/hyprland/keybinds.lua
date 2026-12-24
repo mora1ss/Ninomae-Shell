@@ -90,10 +90,10 @@ hl.define_submap("global", function()
     bind("SUPER + G", global("crosshairToggle"), { dont_inhibit = true, description = "Shell: Show/hide crosshair" })
     -- In-game overlay (modules/gameOverlay): clips, screenshot, crosshair, performance, sound
     bind("SUPER + SHIFT + G", global("gameOverlayToggle"), { dont_inhibit = true, description = "Shell: In-game overlay" })
-    bind("SUPER + E",       global("overviewToggle"), { description = "Shell: Toggle overview/launcher" })
+    bind("SUPER + P",       global("overviewToggle"), { description = "Shell: Toggle overview/launcher" })
     bind("SUPER + Super_R", global("overviewToggle"), { description = "[hidden] Toggle overview/launcher (alt)" })
     -- Use fallback launch logic when Quickshell is unavailable.
-    bind("SUPER + E",       qsAliveOr(fuzzelFallback), { description = "[hidden] Launch overview/launcher" })
+    bind("SUPER + P",       qsAliveOr(fuzzelFallback), { description = "[hidden] Launch overview/launcher" })
     bind("SUPER + Super_R", qsAliveOr(fuzzelFallback), { description = "[hidden] Launch overview/launcher (alt)" })
     -- Interrupt overview toggle on any Super combo (catchall, ctrl, mouse buttons, scroll)
     -- NOTE: the old `Super, catchall` bind was removed. In the Lua config, catchall
@@ -121,7 +121,6 @@ hl.define_submap("global", function()
 
     -- Clipboard binds
     bind("SUPER + V",      global("overviewClipboardToggle"), { description = "Shell: Clipboard history" })
-    bind("SUPER + Period", global("overviewEmojiToggle"),     { description = "Shell: Emoji picker" })
 
 
     -- Volume and Media binds (locked = also work on the lock screen)
@@ -159,9 +158,6 @@ hl.define_submap("global", function()
     bind("SUPER + SHIFT + Down",  hl.dsp.window.move({ direction = "down" }), { description = "Window: Move down" })
 
 
-    -- Window split (layoutmsg for dwindle layout)
-    bind("SUPER + Semicolon",  hl.dsp.layout("preselect l"), { repeating = true, description = "Window: Preselect left" })
-    bind("SUPER + Apostrophe", hl.dsp.layout("preselect r"), { repeating = true, description = "Window: Preselect right" })
 
 
     -- Window state
@@ -212,8 +208,8 @@ hl.define_submap("global", function()
     bind("SUPER + SHIFT + S",       global("regionSearch"),     { description = "Screen: Google Lens" })
     bind("SUPER + SHIFT + R",       global("screenRecord"),     { description = "Screen: Record, or stop recording" })
     bind("SUPER + SHIFT + C",       exec("hyprpicker -a"),      { description = "Screen: Color picker" })
-    bind("SUPER + Q",               hl.dsp.window.close(),      { description = "Window: Close active window" })
-    bind("SUPER + SHIFT + ALT + Q", exec("hyprctl kill"),       { description = "Window: Forcefully kill active window" })
+    bind("SUPER + Apostrophe",      hl.dsp.window.close(),      { description = "Window: Close active window" })
+    bind("SUPER + SHIFT + Apostrophe", exec("hyprctl kill"),    { description = "Window: Forcefully kill active window" })
 
 
     -- Application Binds
@@ -221,10 +217,10 @@ hl.define_submap("global", function()
     -- Your apps, as Settings → Advanced has them (with none chosen, the first that's installed)
     local function app(kind) return exec("python3 -IS ~/.config/quickshell/" .. qs .. "/scripts/apps/default_apps.py open " .. kind) end
     bind("SUPER + Return", app("terminal"), { description = "Apps: Terminal" })
-    bind("SUPER + P",      app("files"), { description = "Apps: File manager" })
+    bind("SUPER + Period", app("files"), { description = "Apps: File manager" })
+    bind("SUPER + X",      app("browser"), { description = "Apps: Browser" })
     bind("SUPER + C",      app("code"), { description = "Apps: Code editor" })
     bind("CTRL + SUPER + SHIFT + ALT + W", app("office"), { description = "Apps: Office software" })
-    bind("SUPER + X",      app("text"), { description = "Apps: Text editor" })
     bind("CTRL + SUPER + V", exec("qs -c " .. qs .. " ipc call controlCenter toggleSection sound || " .. launch .. [["pavucontrol-qt" "pavucontrol"]]), { description = "Shell: Volume mixer" })
     -- open-settings.sh brings an already open Settings window forward instead of doing nothing
     local openSettings = "~/.config/quickshell/" .. qs .. "/scripts/open-settings.sh"
