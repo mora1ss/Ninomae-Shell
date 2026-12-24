@@ -270,7 +270,7 @@ change any of them there.
 | **Screenshot** | <kbd>Super+Shift+A</kbd> | <kbd>Super+Shift+A</kbd> | Area, window or screen. Copy, save, mark it up, search it, copy its text |
 | **Record the screen** | <kbd>Super+Shift+O</kbd> | <kbd>Super+Shift+R</kbd> | Area, window or screen. Press it again to stop, then edit it from the notification |
 | **Settings** | <kbd>Super+G</kbd> | <kbd>Super+I</kbd> | Every option, your own shortcuts and window rules |
-| **Lock** | <kbd>Super+P</kbd> | <kbd>Super+L</kbd> | Also locks after 5 minutes idle |
+| **Lock** | <kbd>Super+L</kbd> | <kbd>Super+N</kbd> | Also locks after 5 minutes idle |
 | **Power menu** | <kbd>Ctrl+Alt+Delete</kbd> | <kbd>Ctrl+Alt+Delete</kbd> | Reboot and shut down wait 5 s so apps can save |
 
 **Click anything on the bar for more.**
