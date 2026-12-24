@@ -1,13 +1,13 @@
 <div align="center">
 
-<p><img src="assets/readme/banner-4.webp" alt="Ninomae: a Fedora + Hyprland desktop that colours itself from your wallpaper" width="100%"></p>
+<p><img src="assets/readme/banner-4.webp" alt="Ninomae: a Fedora / CachyOS + Hyprland desktop that colours itself from your wallpaper" width="100%"></p>
 
 A frosted-glass shell built on [Quickshell](https://quickshell.org), a game launcher that can take over from Steam,<br>
 and not one config file to edit.
 
 <p><a href="#tour"><img src="assets/readme/nav-tour.webp" height="44" alt="Tour"></a><a href="#install"><img src="assets/readme/nav-install.webp" height="44" alt="Install"></a><a href="#getting-around"><img src="assets/readme/nav-around.webp" height="44" alt="Getting around"></a><a href="#gaming"><img src="assets/readme/nav-gaming.webp" height="44" alt="Gaming"></a><a href="#colours"><img src="assets/readme/nav-colours.webp" height="44" alt="Colours"></a><a href="#help"><img src="assets/readme/nav-help.webp" height="44" alt="Help"></a></p>
 
-<sub>Fedora · Hyprland 0.57 · Quickshell 0.3 · kitty + fish · GPL&#8209;3.0</sub>
+<sub>Fedora / CachyOS · Hyprland 0.57 · Quickshell 0.3 · kitty + fish · GPL&#8209;3.0</sub>
 
 </div>
 
@@ -175,11 +175,15 @@ Every option, shortcut, window rule and screen is in one searchable window, and 
 
 ## Install
 
-Made for **Fedora**. The installer brings Hyprland, Quickshell and the rest, and shows a checklist first so you
-choose what it sets up.
+Made for **Fedora** and **CachyOS Linux** (explicitly these two; other distributions, including plain Arch
+Linux, are detected from `/etc/os-release` and refused with a clear message before any installer action).
+The installer brings Hyprland, Quickshell and the rest, and shows a checklist first so you choose what it sets
+up. The same configs, shell and components are shared on both distributions; only package management and
+system integration differ.
 
 > [!IMPORTANT]
-> On an NVIDIA card, install [its driver](https://rpmfusion.org/Howto/NVIDIA) first. AMD and Intel need nothing.
+> On an NVIDIA card, install your driver first: [RPM Fusion](https://rpmfusion.org/Howto/NVIDIA) on Fedora,
+> or your CachyOS NVIDIA package/driver setup. AMD and Intel need nothing.
 
 **1.** Clone it and run the installer.
 
@@ -194,10 +198,25 @@ git clone https://github.com/Doctoena/Ninomae-Shell.git ~/Ninomae-Shell
 
 It works the same on a desktop and a laptop: screens arrange themselves, and hardware you don't have stays hidden.
 
-**What it changes.** It adds the [Terra](https://terra.fyralabs.com) and
-[lionheartp/Hyprland](https://copr.fedorainfracloud.org/coprs/lionheartp/Hyprland/) repositories, and links its
-configs into `~/.config`. Anything in the way is moved to `~/.dotfiles-backup-<date>` first. To see it all
-without changing anything, run `./install.sh --dry-run`.
+**What it changes.** On **Fedora** it adds the [Terra](https://terra.fyralabs.com) and
+[lionheartp/Hyprland](https://copr.fedorainfracloud.org/coprs/lionheartp/Hyprland/) repositories; on
+**CachyOS** it uses the configured official Arch/CachyOS repositories (and warns if `multilib` is needed for
+Steam but not enabled). It links the shared configs into `~/.config`, and anything in the way is moved to
+`~/.dotfiles-backup-<date>` first.
+
+**CachyOS packages.** Official Arch/CachyOS repositories are always preferred. AUR is never assumed: no
+helper (`paru`/`yay`) is installed automatically, and AUR-only optional packages are never installed with
+`-y` or without an explicit confirmation. They are skipped with a warning and a manual command, never
+blocking the shell or main setup. If you confirm interactively and a helper is already installed, it is used
+only for that optional package.
+
+**Boot splash** is off by default (`--boot` or `--only boot`). On Fedora it uses the existing Plymouth
+implementation. On CachyOS it verifies Plymouth, the initramfs generator (`mkinitcpio`/`dracut`) and the
+bootloader (Limine, GRUB or systemd-boot) before changing anything, and aborts with manual instructions if no
+safe procedure can be identified.
+
+To see everything without changing anything, run `./install.sh --dry-run`. More details for both
+distributions and how to add another one: [`docs/distribution-support.md`](docs/distribution-support.md).
 
 ### Afterwards
 
@@ -225,8 +244,10 @@ without changing anything, run `./install.sh --dry-run`.
 | `--music` | Also installs [Pear Desktop](https://github.com/pear-devs/pear-desktop) (YouTube Music), themed |
 | `--keyboard LAYOUT` | `us`, `de`, `fr`, `us:dvorak`, `de:nodeadkeys`… |
 
-**Codecs** are on by default. They enable [RPM Fusion](https://rpmfusion.org) for full ffmpeg and video
-drivers, which clips need on AMD. **Steam** gets themed once you've signed in: a notification offers it, or run
+**Codecs** are on by default. On Fedora they enable [RPM Fusion](https://rpmfusion.org) for full ffmpeg and
+video drivers (AMD clips need its VA-API driver). On CachyOS full ffmpeg and Mesa VA-API already come from the
+official repositories, and the full Intel driver (`intel-media-driver`) is installed when an Intel GPU is
+present. **Steam** gets themed once you've signed in: a notification offers it, or run
 `themes/steam/install-theme.sh`. **Zen** themes itself.
 
 </details>
@@ -409,6 +430,8 @@ Still stuck? [Open an issue](https://github.com/Doctoena/Ninomae-Shell/issues) w
 ```text
 ~/Ninomae-Shell
 ├── install.sh, setup/          the installer and its checks
+│   ├── distro/                 Fedora and CachyOS adapters (shared interface)
+│   └── packages.sh             central package manifest per role and distribution
 ├── config/                     app configs, linked into ~/.config
 │   ├── hypr/                   Hyprland
 │   ├── matugen/                colour templates
