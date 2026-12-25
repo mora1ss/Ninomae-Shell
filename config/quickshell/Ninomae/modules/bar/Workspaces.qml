@@ -30,6 +30,9 @@ Item {
         return root.occupiedIds.includes(id);
     }
     readonly property bool dark: Appearance.m3colors.darkmode // A light theme's accent is far stronger: lighter tints
+    property int hoveredIndex: -1
+    readonly property int targetId: (hoveredIndex >= 0 && hoveredIndex < shown) ? (firstId + hoveredIndex) : activeId
+    readonly property bool previewing: targetId !== activeId
     implicitWidth: cellSize * shown + padding * 2
     implicitHeight: Appearance.sizes.barHeight
 
@@ -72,12 +75,14 @@ Item {
         anchors { fill: currentPill; margins: -3 }
         radius: currentPill.radius + 3
         color: ColorUtils.transparentize(Appearance.colors.colPrimary, root.dark ? 0.76 : 0.82)
+        opacity: root.previewing ? 0.45 : 1
+        Behavior on opacity { animation: Appearance.animation.elementMove.numberAnimation.createObject(this) }
     }
     Rectangle { // The current workspace's solid disc: stretches toward the next one, then catches up
         id: currentPill
         AnimatedTabIndexPair {
             id: idxPair
-            index: root.activeId - root.firstId
+            index: root.targetId - root.firstId
         }
         x: root.padding + root.inset + Math.min(idxPair.idx1, idxPair.idx2) * root.cellSize
         anchors.verticalCenter: parent.verticalCenter
@@ -85,6 +90,8 @@ Item {
         height: root.cellSize - root.inset * 2
         radius: root.cellRadius - root.inset
         color: Appearance.colors.colPrimary
+        opacity: root.previewing ? 0.55 : 1
+        Behavior on opacity { animation: Appearance.animation.elementMove.numberAnimation.createObject(this) }
     }
     Row { // Buttons and their dots
         anchors.centerIn: parent
@@ -98,13 +105,11 @@ Item {
                 implicitWidth: root.cellSize
                 implicitHeight: Appearance.sizes.barHeight
                 onPressed: Hyprland.dispatch(`hl.dsp.focus({ workspace = ${workspaceId} })`)
+                onHoveredChanged: {
+                    if (hovered) root.hoveredIndex = index;
+                    else if (root.hoveredIndex === index) root.hoveredIndex = -1;
+                }
                 background: Item {
-                    Item { // Pointed at: the short accent line under the cell (the current one has its own disc)
-                        anchors.centerIn: parent
-                        width: root.cellSize
-                        height: root.cellSize + 4
-                        HoverLine { shown: button.hovered && !button.current; inset: 6; capsule: true }
-                    }
                     Rectangle { // The dot (the current one's a touch bigger, on its disc; even, as the disc is: an
                         // odd size sat half a pixel off its middle)
                         anchors.centerIn: parent
