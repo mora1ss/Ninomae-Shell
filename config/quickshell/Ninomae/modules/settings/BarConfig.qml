@@ -77,12 +77,21 @@ ContentPage {
         title: Translation.tr("On the bar")
         icon: "widgets"
         ConfigSpinBox {
-            text: Translation.tr("Workspaces")
-            description: Translation.tr("How many dots")
-            option: "bar.workspaces.shown"
+            text: Translation.tr("Workspaces shown")
+            description: Translation.tr("How many workspace indicators the bar has")
+            option: "bar.workspaces.shown" 
             from: 1
             to: 20
             stepSize: 1
+        }
+        ConfigChoiceRow {
+            text: Translation.tr("Workspace style")
+            description: Translation.tr("How workspace indicators look on the bar")
+            option: "bar.workspaces.style"
+            options: [
+                { displayName: Translation.tr("Dots"), value: "dots" },
+                { displayName: Translation.tr("Shapes"), value: "shapes" }
+            ]
         }
         ConfigSwitch {
             text: Translation.tr("Battery")
