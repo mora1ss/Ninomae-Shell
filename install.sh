@@ -39,8 +39,23 @@
 # ─────────────────────────────────────────────────────────────────────────────
 set -uo pipefail
 
-DOTFILES="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-DOTFILES_HOME="$HOME/Ninomae-Shell" # Where the folder has to live (matugen's config points here)
+REPO_URL="https://github.com/mora1ss/Ninomae-Shell.git"
+DOTFILES_HOME="$HOME/.local/share/Ninomae-Shell" # Where the folder has to live (matugen's config points here)
+
+# Bootstrap: allow `bash -c "$(curl -fsSL https://raw.githubusercontent.com/mora1ss/Ninomae-Shell/main/install.sh)"`
+_self="${BASH_SOURCE[0]:-}"
+_self_dir=""
+[[ -n $_self ]] && _self_dir="$(cd -- "$(dirname -- "$_self")" && pwd 2>/dev/null || true)"
+if [[ -z $_self_dir || ! -f "$_self_dir/setup/lib.sh" ]]; then
+    if [[ ! -d "$DOTFILES_HOME/.git" ]]; then
+        command -v git >/dev/null 2>&1 || { echo "git is required. Install it, then run this again." >&2; exit 1; }
+        mkdir -p "$(dirname "$DOTFILES_HOME")"
+        git clone "$REPO_URL" "$DOTFILES_HOME" || { echo "Couldn't clone $REPO_URL" >&2; exit 1; }
+    fi
+    exec bash "$DOTFILES_HOME/install.sh" "$@"
+fi
+
+DOTFILES="$_self_dir"
 BACKUP_DIR="$HOME/.dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
 ORIG_ARGS=("$@") # Kept for re-running from $DOTFILES_HOME after the folder is moved there
 
@@ -124,7 +139,7 @@ if [[ $MODE == install ]]; then
     (( free_gb < 4 )) && warn "Only ${free_gb} GB free in your home, the install needs about 4 GB"
 fi
 
-# Some configs (matugen's output paths) refer to ~/Ninomae-Shell directly, so the script auto puts the files into that directory and symlinks them
+# Some configs (matugen's output paths) refer to ~/.local/share/Ninomae-Shell directly, so the script auto puts the files into that directory and symlinks them
 if [[ $DOTFILES != "$DOTFILES_HOME" ]]; then
     [[ $MODE == install ]] || die "Run this from $DOTFILES_HOME (where the installed copy lives)."
     section "Putting Ninomae-Shell at $DOTFILES_HOME"
@@ -136,7 +151,8 @@ if [[ $DOTFILES != "$DOTFILES_HOME" ]]; then
             || die "Couldn't move the old $DOTFILES_HOME aside."
         warn "Previous $DOTFILES_HOME moved to $BACKUP_DIR/Ninomae-Shell"
     fi
-    if [[ $DOTFILES == "$HOME"/* ]]; then run mv "$DOTFILES" "$DOTFILES_HOME" || die "Couldn't move the folder."; ok "Moved from $DOTFILES"
+    if [[ -d "$DOTFILES/.git" ]]; then run cp -a "$DOTFILES" "$DOTFILES_HOME" || die "Couldn't copy the folder."; ok "Copied from $DOTFILES"
+    elif [[ $DOTFILES == "$HOME"/* ]]; then run mv "$DOTFILES" "$DOTFILES_HOME" || die "Couldn't move the folder."; ok "Moved from $DOTFILES"
     else run cp -a "$DOTFILES" "$DOTFILES_HOME" || die "Couldn't copy the folder."; ok "Copied from $DOTFILES"; fi
     if (( DRY_RUN )); then warn "Dry run continues from $DOTFILES"
     else cd "$DOTFILES_HOME" && exec bash "$DOTFILES_HOME/install.sh" "${ORIG_ARGS[@]}"; fi

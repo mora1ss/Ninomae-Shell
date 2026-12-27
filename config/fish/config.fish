@@ -53,11 +53,11 @@ end
 function ninomae --description "Update, check or set up Ninomae-Shell"
     switch "$argv[1]"
         case update
-            ~/Ninomae-Shell/install.sh --update $argv[2..]
+            ~/.local/share/Ninomae-Shell/install.sh --update $argv[2..]
         case check
-            ~/Ninomae-Shell/install.sh --check $argv[2..]
+            ~/.local/share/Ninomae-Shell/install.sh --check $argv[2..]
         case news
-            ~/Ninomae-Shell/install.sh --news
+            ~/.local/share/Ninomae-Shell/install.sh --news
         case setup
             ~/.config/quickshell/Ninomae/scripts/open-welcome.sh
         case '*'

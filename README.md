@@ -185,11 +185,10 @@ system integration differ.
 > On an NVIDIA card, install your driver first: [RPM Fusion](https://rpmfusion.org/Howto/NVIDIA) on Fedora,
 > or your CachyOS NVIDIA package/driver setup. AMD and Intel need nothing.
 
-**1.** Clone it and run the installer.
+**1.** Run the installer.
 
 ```sh
-git clone https://github.com/Doctoena/Ninomae-Shell.git ~/Ninomae-Shell
-~/Ninomae-Shell/install.sh
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/mora1ss/Ninomae-Shell/main/install.sh)"
 ```
 
 **2.** Reboot and pick the **Hyprland** session on the login screen.
@@ -428,7 +427,7 @@ Still stuck? [Open an issue](https://github.com/Doctoena/Ninomae-Shell/issues) w
 <br>
 
 ```text
-~/Ninomae-Shell
+~/.local/share/Ninomae-Shell
 ├── install.sh, setup/          the installer and its checks
 │   ├── distro/                 Fedora and CachyOS adapters (shared interface)
 │   └── packages.sh             central package manifest per role and distribution

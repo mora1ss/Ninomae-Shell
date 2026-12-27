@@ -15,7 +15,7 @@ fi
 # It empties $HOME between tests: only ever the sandbox's own, whatever the environment says
 [[ "$(stat -fc %T /home)" == tmpfs && ! -w /usr && -d /tmp/src && ! -w /tmp/src && ! -e /run/user ]] || { echo "Not in the sandbox"; exit 1; }
 
-S=$HOME/Ninomae-Shell BIN=/tmp/bin CALLS=/tmp/calls
+S=$HOME/.local/share/Ninomae-Shell BIN=/tmp/bin CALLS=/tmp/calls
 mkdir -p $BIN; export PATH=$BIN:$PATH
 # os-release fixtures: the default is Fedora; CachyOS/unsupported tests switch NINOMAE_OS_RELEASE
 cat >/tmp/os-release-fedora <<'EOS'
