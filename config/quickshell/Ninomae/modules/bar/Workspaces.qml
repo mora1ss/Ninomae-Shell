@@ -136,7 +136,6 @@ Item {
                         // odd size sat half a pixel off its middle)
                         anchors.centerIn: parent
                         visible: !root.useShapes
-                        visible: !root.useShapes
                         width: button.current ? 6 : 4
                         height: width
                         radius: width / 2
