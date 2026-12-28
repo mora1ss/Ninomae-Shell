@@ -131,17 +131,25 @@ ContentPage {
                             border { width: 1; color: ColorUtils.transparentize(Appearance.colors.colPrimary, 0.35) }
                             Row { // Dots
                                 visible: !page.lock.materialShapeChars
-                                anchors { left: parent.left; leftMargin: 4; verticalCenter: parent.verticalCenter }
-                                spacing: 2
+                                anchors { left: parent.left; leftMargin: Math.round(14 * previewPanel.k); verticalCenter: parent.verticalCenter }
+                                spacing: Math.round(8 * previewPanel.k)
                                 Repeater {
                                     model: 6
-                                    Rectangle { width: 3; height: 3; radius: 1.5; color: Appearance.colors.colOnLayer1 }
+                                    Rectangle {
+                                        width: Math.max(2, Math.round(6 * previewPanel.k))
+                                        height: width
+                                        radius: width / 2
+                                        color: Appearance.colors.colOnLayer1
+                                    }
                                 }
                             }
                             Loader { // Or the lock screen's own shapes
                                 active: page.lock.materialShapeChars
-                                anchors { fill: parent; leftMargin: 3; rightMargin: parent.height }
-                                sourceComponent: PasswordChars { length: 6 }
+                                anchors { fill: parent; leftMargin: Math.round(10 * previewPanel.k); rightMargin: parent.height }
+                                sourceComponent: PasswordChars {
+                                    length: 6
+                                    dotSize: Math.max(6, Math.round(18 * previewPanel.k))
+                                }
                             }
                             Rectangle { // Unlock
                                 anchors { right: parent.right; rightMargin: 1; verticalCenter: parent.verticalCenter }

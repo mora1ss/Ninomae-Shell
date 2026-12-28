@@ -6,6 +6,7 @@ import Quickshell
 StyledFlickable {
     id: root
     required property int length
+    property real dotSize: 18
     contentWidth: dotsRow.implicitWidth
     contentX: (Math.max(contentWidth - width, 0))
     Behavior on contentX {
@@ -18,7 +19,7 @@ StyledFlickable {
             verticalCenter: parent.verticalCenter
             leftMargin: 4
         }
-        spacing: 10
+        spacing: Math.max(4, root.dotSize * 0.55)
         Repeater {
             model: ScriptModel {
                 values: Array(root.length)
@@ -26,8 +27,8 @@ StyledFlickable {
             delegate: Item {
                 id: charItem
                 required property int index
-                implicitWidth: 10
-                implicitHeight: 10
+                implicitWidth: Math.max(6, root.dotSize * 0.55)
+                implicitHeight: Math.max(6, root.dotSize * 0.55)
                 MaterialShape {
                     id: materialShape
                     anchors.centerIn: parent
@@ -70,7 +71,7 @@ StyledFlickable {
                         NumberAnimation {
                             target: materialShape
                             properties: "implicitSize"
-                            to: 18
+                            to: root.dotSize
                             easing.type: Easing.BezierSpline
                             easing.bezierCurve: Appearance.animationCurves.expressiveFastSpatial
                         }
