@@ -545,13 +545,13 @@ Item {
                     Row {
                         anchors.verticalCenter: parent.verticalCenter
                         x: Math.min(0, parent.width - width - 4)
-                        spacing: 2
+                        spacing: 10
                         Behavior on x { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
                         Repeater {
                             model: passwordInput.text.length
                             delegate: Item {
                                 required property int index
-                                width: 18; height: 18
+                                width: 10; height: 10
                                 ShapeCanvas {
                                     id: dot
                                     anchors.centerIn: parent
@@ -574,13 +574,6 @@ Item {
                                     }
                                 }
                             }
-                        }
-                        Rectangle {
-                            anchors.verticalCenter: parent.verticalCenter
-                            width: 2; height: 18; radius: 1
-                            color: root.colPrimary
-                            visible: passwordInput.activeFocus && !root.busy
-                            SequentialAnimation on opacity { loops: Animation.Infinite; NumberAnimation { to: 1; duration: 500 } NumberAnimation { to: 0; duration: 500 } }
                         }
                     }
                 }
