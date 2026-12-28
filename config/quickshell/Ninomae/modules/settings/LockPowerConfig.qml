@@ -84,8 +84,6 @@ ContentPage {
                     height: designHeight
                     transformOrigin: Item.TopLeft
                     scale: k
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.verticalCenter: parent.verticalCenter
 
                     // Clock (bottom-left)
                     Item {
