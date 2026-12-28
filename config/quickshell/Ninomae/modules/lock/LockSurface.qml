@@ -39,7 +39,10 @@ MouseArea {
     function isPrintable(t) { return t.length === 1 && t.charCodeAt(0) >= 32 && t.charCodeAt(0) !== 127 }
 
     function forceFieldFocus() {
-        if (!root.awake) return;
+        if (!root.awake) {
+            root.forceActiveFocus();
+            return;
+        }
         passwordInput.forceActiveFocus();
     }
     function wake(text) {
@@ -90,7 +93,7 @@ MouseArea {
     }
     onPositionChanged: mouse => root.pointerMoved(Qt.point(mouse.x, mouse.y))
 
-    Component.onCompleted: { forceFieldFocus(); revealed = true; }
+    Component.onCompleted: { root.forceActiveFocus(); revealed = true; }
     Connections {
         target: root.context
         function onShouldReFocus() { root.forceFieldFocus(); }
