@@ -481,6 +481,7 @@ MouseArea {
                     clip: true
                     enabled: !root.context.unlockInProgress
                     opacity: root.checking ? 0.45 : 1
+                    cursorVisible: false
                     echoMode: root.showPassword ? TextInput.Normal : TextInput.Password
                     inputMethodHints: Qt.ImhSensitiveData
                     font.pixelSize: Appearance.font.pixelSize.normal

@@ -20,7 +20,7 @@ if [[ -w "$TARGET/theme.conf" ]]; then
         blur=$(jq -r 'if (.lock.blur.enable // false) then ([(.lock.blur.radius // 100) / 64, 1] | min) else 0 end' "$SHELL_CONFIG" 2>/dev/null || echo 0)
         jq -e '.lock.materialShapeChars == false' "$SHELL_CONFIG" >/dev/null 2>&1 && shapes=false
     fi
-    { grep -v '^blur=' "$HERE/Ninomae/theme.conf"; printf 'clock12=%s\nblur=%s\npasswordShapes=%s\n' "$clock12" "${blur:-0}" "$shapes"; } > "$TARGET/theme.conf"
+    { grep -vE '^(blur|clock12|passwordShapes)=' "$HERE/Ninomae/theme.conf"; printf 'clock12=%s\nblur=%s\npasswordShapes=%s\n' "$clock12" "${blur:-0}" "$shapes"; } > "$TARGET/theme.conf"
 fi
 
 # Wallpaper (only when it changed: re-encoding a big image on every light/dark toggle is wasted work).

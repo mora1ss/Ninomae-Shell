@@ -512,11 +512,7 @@ Item {
                     passwordCharacter: "●"
                     selectionColor: "transparent"
                     selectedTextColor: "transparent"
-                    cursorDelegate: Rectangle {
-                        width: 2; radius: 1; color: root.colPrimary
-                        visible: !(root.passwordShapes && !passwordInput.showPassword) && passwordInput.activeFocus && !root.busy
-                        SequentialAnimation on opacity { loops: Animation.Infinite; NumberAnimation { to: 1; duration: 500 } NumberAnimation { to: 0; duration: 500 } }
-                    }
+                    cursorDelegate: Item {}
                     font.family: fontMain.name
                     font.pixelSize: Math.round(20 * root.u)
                     font.letterSpacing: 3
