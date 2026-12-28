@@ -544,7 +544,7 @@ Item {
                     clip: true
                     Row {
                         anchors.verticalCenter: parent.verticalCenter
-                        x: Math.min(0, parent.width - width - 4)
+                        x: 4 + Math.min(0, parent.width - 8 - width)
                         spacing: 10
                         Behavior on x { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
                         Repeater {
