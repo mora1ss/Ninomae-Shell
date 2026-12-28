@@ -73,65 +73,141 @@ ContentPage {
                         GradientStop { position: 1.0; color: ColorUtils.transparentize(Appearance.m3colors.m3background, 0.55) }
                     }
                 }
-                Rectangle { // The panel on the right: dark glass, the well with the time, the lit drawer with the field
+                Item { // Veil-style lock preview (matches the real lock/SDDM)
                     id: previewPanel
-                    readonly property real k: lockPreview.width / 1920 // The lock screen's sizes, scaled
-                    anchors { right: parent.right; top: parent.top; bottom: parent.bottom; margins: Math.round(32 * k) }
-                    width: Math.round(480 * k)
-                    radius: 40 * k
-                    color: Appearance.colors.colWindowGlass
-                    border { width: 1; color: Appearance.ink(0.1) }
-                    Rectangle { // The well
-                        anchors { left: parent.left; right: parent.right; top: parent.top; margins: Math.round(14 * previewPanel.k) }
-                        height: parent.height - previewDrawer.height - Math.round(98 * previewPanel.k)
-                        radius: 28 * previewPanel.k
-                        color: ColorUtils.transparentize(Appearance.m3colors.m3background, 0.4)
-                        StyledText {
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            y: Math.round(parent.height * 0.12)
-                            text: DateTime.timeNoAmPm
-                            font.family: Appearance.font.family.expressive
-                            font.pixelSize: Math.round(176 * previewPanel.k)
-                            font.weight: Font.DemiBold
-                            color: Appearance.colors.colOnLayer0
+                    readonly property real k: lockPreview.width / 1920
+                    anchors.fill: parent
+
+                    // Clock (bottom-left), like the revealed lock screen
+                    Column {
+                        anchors.left: parent.left
+                        anchors.leftMargin: Math.round(112 * previewPanel.k)
+                        anchors.bottom: parent.bottom
+                        anchors.bottomMargin: Math.round(104 * previewPanel.k)
+                        spacing: Math.round(6 * previewPanel.k)
+
+                        StyledText { // Date
+                            text: Qt.locale().toString(new Date(), "dddd, d MMMM").toUpperCase()
+                            font.family: "Titan One"
+                            font.pixelSize: Math.round(30 * previewPanel.k)
+                            font.weight: Font.Medium
+                            font.letterSpacing: 2 * previewPanel.k
+                            color: Appearance.colors.colSubtext
                         }
-                        Column { // The rows
-                            anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: Math.round(10 * previewPanel.k) }
-                            spacing: 1
-                            Repeater {
-                                model: page.lock.nextEvent ? 2 : 1
-                                Rectangle { width: parent.width; height: Math.round(76 * previewPanel.k); radius: 18 * previewPanel.k; color: Appearance.ink(0.06) }
+                        Row {
+                            spacing: 0
+                            Text {
+                                id: previewClock
+                                text: DateTime.timeNoAmPm
+                                font.family: "Titan One"
+                                font.pixelSize: Math.round(260 * previewPanel.k)
+                                font.weight: Font.DemiBold
+                                font.letterSpacing: -5 * previewPanel.k
+                                color: Appearance.colors.colOnLayer0
+                                renderType: Text.NativeRendering
+                            }
+                            StyledText {
+                                visible: (Config.options.time.showAmPm ?? true) && DateTime.amPm !== ""
+                                anchors.baseline: previewClock.baseline
+                                anchors.baselineOffset: -previewClock.font.pixelSize * 0.08
+                                text: " " + DateTime.amPm
+                                font.family: "Titan One"
+                                font.pixelSize: previewClock.font.pixelSize * 0.18
+                                font.weight: Font.Medium
+                                color: Appearance.colors.colSubtext
                             }
                         }
                     }
-                    Rectangle { // The drawer
-                        id: previewDrawer
-                        anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: Math.round(14 * previewPanel.k) }
-                        height: Math.round(300 * previewPanel.k)
-                        radius: 32 * previewPanel.k
-                        border { width: 1; color: ColorUtils.transparentize(Appearance.colors.colPrimary, 0.55) }
-                        gradient: Gradient {
-                            GradientStop { position: 0; color: ColorUtils.transparentize(Appearance.colors.colPrimary, 0.72) }
-                            GradientStop { position: 1; color: Appearance.ink(0.04) }
+
+                    // Auth column (bottom-right)
+                    Column {
+                        anchors.right: parent.right
+                        anchors.rightMargin: Math.round(112 * previewPanel.k)
+                        anchors.bottom: parent.bottom
+                        anchors.bottomMargin: Math.round(104 * previewPanel.k)
+                        width: Math.round(520 * previewPanel.k)
+                        spacing: Math.round(22 * previewPanel.k)
+
+                        Row { // Power icons
+                            anchors.right: parent.right
+                            spacing: Math.round(14 * previewPanel.k)
+                            Repeater {
+                                model: ["dark_mode", "restart_alt", "power_settings_new"]
+                                Rectangle {
+                                    required property string modelData
+                                    width: Math.round(64 * previewPanel.k); height: width; radius: width / 2
+                                    color: ColorUtils.transparentize(Appearance.m3colors.m3surface, 0.35)
+                                    border { width: 1; color: Appearance.ink(0.08) }
+                                    MaterialSymbol {
+                                        anchors.centerIn: parent
+                                        text: modelData
+                                        iconSize: Math.round(28 * previewPanel.k)
+                                        color: modelData === "power_settings_new" ? Appearance.colors.colError : Appearance.colors.colOnLayer1
+                                    }
+                                }
+                            }
                         }
-                        Rectangle { // You
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            y: -height / 2
-                            width: Math.round(114 * previewPanel.k); height: width; radius: width / 2
-                            color: Appearance.colors.colSecondaryContainer
-                            border { width: 1; color: Appearance.colors.colPrimary }
+
+                        Row { // User + avatar
+                            anchors.right: parent.right
+                            spacing: Math.round(18 * previewPanel.k)
+                            Column {
+                                anchors.verticalCenter: parent.verticalCenter
+                                spacing: 0
+                                StyledText {
+                                    anchors.right: parent.right
+                                    text: SystemInfo.username
+                                    font.family: "Titan One"
+                                    font.pixelSize: Math.round(32 * previewPanel.k)
+                                    font.weight: Font.DemiBold
+                                    color: Appearance.colors.colOnLayer0
+                                }
+                                StyledText {
+                                    anchors.right: parent.right
+                                    text: {
+                                        const h = new Date().getHours();
+                                        if (h < 5) return Translation.tr("Still up");
+                                        if (h < 12) return Translation.tr("Good morning");
+                                        if (h < 17) return Translation.tr("Good afternoon");
+                                        if (h < 22) return Translation.tr("Good evening");
+                                        return Translation.tr("Still up");
+                                    }
+                                    font.pixelSize: Math.round(19 * previewPanel.k)
+                                    color: Appearance.colors.colSubtext
+                                }
+                            }
+                            Rectangle {
+                                width: Math.round(80 * previewPanel.k); height: width; radius: width / 2
+                                color: "transparent"
+                                border { width: Math.max(1, Math.round(3 * previewPanel.k)); color: Appearance.colors.colPrimary }
+                                Rectangle {
+                                    anchors.centerIn: parent
+                                    width: Math.round(68 * previewPanel.k); height: width; radius: width / 2
+                                    color: Appearance.colors.colSecondaryContainer
+                                }
+                            }
                         }
-                        Rectangle { // The field
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            y: Math.round(120 * previewPanel.k)
-                            width: parent.width - Math.round(44 * previewPanel.k)
-                            height: Math.round(56 * previewPanel.k)
+
+                        Rectangle { // Password field
+                            width: parent.width
+                            height: Math.round(76 * previewPanel.k)
                             radius: height / 2
-                            color: ColorUtils.transparentize(Appearance.m3colors.m3background, 0.3)
+                            color: ColorUtils.transparentize(Appearance.m3colors.m3surface, 0.45)
                             border { width: 1; color: ColorUtils.transparentize(Appearance.colors.colPrimary, 0.35) }
+
+                            MaterialSymbol {
+                                id: previewLockIcon
+                                x: Math.round(24 * previewPanel.k)
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: "lock"
+                                iconSize: Math.round(20 * previewPanel.k)
+                                fill: 1
+                                color: Appearance.colors.colPrimary
+                            }
+
                             Row { // Dots
                                 visible: !page.lock.materialShapeChars
-                                anchors { left: parent.left; leftMargin: Math.round(14 * previewPanel.k); verticalCenter: parent.verticalCenter }
+                                anchors { left: previewLockIcon.right; leftMargin: Math.round(14 * previewPanel.k); verticalCenter: parent.verticalCenter }
                                 spacing: Math.round(8 * previewPanel.k)
                                 Repeater {
                                     model: 6
@@ -143,18 +219,34 @@ ContentPage {
                                     }
                                 }
                             }
-                            Loader { // Or the lock screen's own shapes
+                            Loader { // Shapes
                                 active: page.lock.materialShapeChars
-                                anchors { fill: parent; leftMargin: Math.round(10 * previewPanel.k); rightMargin: parent.height }
+                                anchors {
+                                    left: previewLockIcon.right
+                                    right: previewUnlock.left
+                                    top: parent.top
+                                    bottom: parent.bottom
+                                    leftMargin: Math.round(10 * previewPanel.k)
+                                    rightMargin: Math.round(8 * previewPanel.k)
+                                }
                                 sourceComponent: PasswordChars {
                                     length: 6
-                                    dotSize: Math.max(6, Math.round(18 * previewPanel.k))
+                                    dotSize: Math.max(5, Math.round(14 * previewPanel.k))
                                 }
                             }
-                            Rectangle { // Unlock
-                                anchors { right: parent.right; rightMargin: 1; verticalCenter: parent.verticalCenter }
-                                width: parent.height - 2; height: width; radius: width / 2
+
+                            Rectangle { // Unlock button
+                                id: previewUnlock
+                                anchors { right: parent.right; rightMargin: Math.round(8 * previewPanel.k); verticalCenter: parent.verticalCenter }
+                                width: Math.round(56 * previewPanel.k); height: width; radius: width / 2
                                 color: Appearance.colors.colPrimary
+                                MaterialSymbol {
+                                    anchors.centerIn: parent
+                                    text: "arrow_forward"
+                                    iconSize: Math.round(21 * previewPanel.k)
+                                    fill: 1
+                                    color: Appearance.colors.colOnPrimary
+                                }
                             }
                         }
                     }
