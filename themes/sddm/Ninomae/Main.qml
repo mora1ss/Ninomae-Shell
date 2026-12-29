@@ -630,7 +630,6 @@ Item {
                         font.pixelSize: 22
                         RotationAnimator {
                             target: confirmIcon
-                            property: "rotation"
                             running: root.busy
                             from: 0
                             to: 360
