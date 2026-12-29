@@ -622,13 +622,22 @@ Item {
                     Behavior on scale { NumberAnimation { duration: 200; easing.type: Easing.BezierSpline; easing.bezierCurve: root.curveFastSpatial } }
                     Behavior on color { ColorAnimation { duration: 150 } }
                     Icon {
+                        id: confirmIcon
                         anchors.centerIn: parent
                         text: root.busy ? "progress_activity" : "arrow_forward"
                         filled: true
                         color: root.failed ? root.colBackground : root.colOnPrimary
                         font.pixelSize: 22
-                        RotationAnimator on rotation { running: root.busy; from: 0; to: 360; duration: 900; loops: Animation.Infinite }
-                        onTextChanged: if (!root.busy) rotation = 0
+                        RotationAnimator {
+                            target: confirmIcon
+                            property: "rotation"
+                            running: root.busy
+                            from: 0
+                            to: 360
+                            duration: 900
+                            loops: Animation.Infinite
+                            onRunningChanged: if (!running) confirmIcon.rotation = 0
+                        }
                     }
                     MouseArea {
                         id: confirmMouse
@@ -825,7 +834,6 @@ Item {
                     readonly property bool current: index === root.sessionIndex
                     selected: current
                     label: name
-                    iconName: "desktop_windows"
                     onCurrentChanged: if (current) root.sessionName = name
                     Component.onCompleted: if (current) root.sessionName = name
                     onClicked: { root.sessionIndex = index; root.openPopup = ""; root.focusPassword() }
@@ -961,15 +969,15 @@ Item {
             spacing: 10
             Rectangle {
                 visible: pitem.iconName !== "" && pitem.avatar === ""
-                width: 28; height: 28; radius: 8
+                width: visible ? 28 : 0; height: 28; radius: 8
                 color: Qt.alpha(root.colPrimary, 0.14)
                 Icon { anchors.centerIn: parent; text: pitem.iconName; filled: true; color: root.colPrimary; font.pixelSize: 16 }
             }
-            Avatar { visible: pitem.avatar !== ""; size: 28; source: pitem.avatar }
+            Avatar { visible: pitem.avatar !== ""; size: visible ? 28 : 0; source: pitem.avatar }
             Column {
                 anchors.verticalCenter: parent.verticalCenter
-                Label { text: pitem.label; font.pixelSize: 15; color: root.colOnSurface; elide: Text.ElideRight; width: pitem.width - 70 }
-                Label { visible: pitem.sublabel !== ""; text: pitem.sublabel; font.pixelSize: 12; color: root.colOnSurfaceVariant; elide: Text.ElideRight; width: pitem.width - 70 }
+                Label { text: pitem.label; font.pixelSize: 15; color: root.colOnSurface; elide: Text.ElideRight; width: pitem.width - ((pitem.iconName !== "" && pitem.avatar === "") || pitem.avatar !== "" ? 70 : 24) }
+                Label { visible: pitem.sublabel !== ""; text: pitem.sublabel; font.pixelSize: 12; color: root.colOnSurfaceVariant; elide: Text.ElideRight; width: pitem.width - ((pitem.iconName !== "" && pitem.avatar === "") || pitem.avatar !== "" ? 70 : 24) }
             }
         }
         MouseArea { id: pMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: pitem.clicked() }
