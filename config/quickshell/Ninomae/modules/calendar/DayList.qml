@@ -34,7 +34,7 @@ Item {
     signal editClicked(var event)
     signal duplicateClicked(var event)
 
-    function time(ms) { return Qt.formatTime(new Date(ms), Config.options.time.format); } // As the bar's clock
+    function time(ms) { return Qt.formatTime(new Date(ms), DateTime.effectiveTimeFormat); } // As the bar's clock
     // When the chosen day's timed events are over, if that's before the evening: "free after 3 PM" ("free now" today
     // once they're done). Nothing for days gone by, free days, or days busy into the night
     readonly property string freeAfter: {

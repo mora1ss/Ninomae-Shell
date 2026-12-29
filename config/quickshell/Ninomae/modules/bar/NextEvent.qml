@@ -53,7 +53,7 @@ MouseArea {
         text: {
             const e = root.event;
             if (!e) return "";
-            const f = Config.options.time.format;
+            const f = DateTime.effectiveTimeFormat;
             return [`${Qt.formatTime(new Date(e.start), f)} – ${Qt.formatTime(new Date(e.end), f)}`, e.place ?? ""]
                 .filter(x => x !== "").join(" · ");
         }

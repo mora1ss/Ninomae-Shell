@@ -158,7 +158,7 @@ LauncherTopPanel {
                 : { icon: "hard_drive", fig: size(row.toDownload) });
         if (row.state === "downloading" && row.eta >= 0)
             facts.push({ icon: "schedule", fig: duration(row.eta), words: Translation.tr("left"),
-                extra: "· " + Qt.formatTime(new Date((root.now + row.eta) * 1000), Config.options.time.format) });
+                extra: "· " + Qt.formatTime(new Date((root.now + row.eta) * 1000), DateTime.effectiveTimeFormat) });
         return facts;
     }
     readonly property color readyColour: Appearance.readable("#7bd88f") // Finished: ready to play

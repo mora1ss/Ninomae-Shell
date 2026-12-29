@@ -12,12 +12,13 @@ Rectangle {
     id: root
     readonly property var change: CalendarService.lastChange
     // From and to, short: "7 – 9 PM", "11:30 AM – 1 PM"; a 24 hour clock as it is
-    readonly property bool twelve: /AP/i.test(Config.options.time.format)
+    readonly property bool twelve: DateTime.is12Hour
+    readonly property bool showAmPm: DateTime.showAmPm
     function hm(ms) { const d = new Date(ms); return d.getMinutes() ? `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, "0")}` : `${d.getHours() % 12 || 12}`; }
     function ap(ms) { return new Date(ms).getHours() < 12 ? "AM" : "PM"; }
-    function time(ms) { return twelve ? `${hm(ms)} ${ap(ms)}` : Qt.formatTime(new Date(ms), Config.options.time.format); }
+    function time(ms) { return twelve ? (showAmPm ? `${hm(ms)} ${ap(ms)}` : hm(ms)) : Qt.formatTime(new Date(ms), DateTime.effectiveTimeFormat); }
     function range(s, e) {
-        if (!twelve) return `${time(s)} – ${time(e)}`;
+        if (!twelve || !showAmPm) return `${time(s)} – ${time(e)}`;
         return ap(s) === ap(e) ? `${hm(s)} – ${hm(e)} ${ap(e)}` : `${hm(s)} ${ap(s)} – ${hm(e)} ${ap(e)}`;
     }
     // Its day at midnight: Qt.formatDate reads an evening time as the next day (in UTC)

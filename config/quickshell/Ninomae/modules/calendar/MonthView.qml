@@ -156,7 +156,11 @@ Item {
     }
 
     FontMetrics { id: barFont; font.family: Appearance.font.family.main; font.pixelSize: 12; font.weight: Font.DemiBold }
-    function short(ms) { return Qt.formatTime(new Date(ms), new Date(ms).getMinutes() || !/AP/i.test(Config.options.time.format) ? Config.options.time.format : "h AP"); } // "8 AM", "2:30 PM"
+    function short(ms) {
+        const d = new Date(ms);
+        if (d.getMinutes() || !DateTime.is12Hour) return Qt.formatTime(d, DateTime.effectiveTimeFormat);
+        return Qt.formatTime(d, DateTime.showAmPm ? "h AP" : "h");
+    } // "8 AM", "2:30 PM"
     function label(e, timed) { return (timed ? root.short(e.start) + " " : "") + (e.label ?? e.title); }
     // A one-day bar whose name won't fit on one line: two lines
     function tall(e, a, b) {

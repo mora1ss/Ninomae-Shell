@@ -98,7 +98,7 @@ Item {
         endMinutes = m + len > 1440 ? (m + len) % 1440 : m + len;
     }
     function setEnd(m) { endMinutes = m === 0 ? 1440 : m; } // Before the start: it ends the next day
-    function timeText(minutes) { return Qt.formatTime(new Date(2000, 0, 1, Math.floor(minutes / 60) % 24, minutes % 60), Config.options.time.format); }
+    function timeText(minutes) { return Qt.formatTime(new Date(2000, 0, 1, Math.floor(minutes / 60) % 24, minutes % 60), DateTime.effectiveTimeFormat); }
     function lengthText(m) {
         if (m < 60) return Translation.tr("%1 min").arg(m);
         const h = Math.floor(m / 60), rest = m % 60;
@@ -338,8 +338,9 @@ Item {
         return [day + ", " + when, e.place ?? ""].filter(x => x !== "").join(" · ");
     }
     function rangeText(a, b) {
-        const twelve = /AP/i.test(Config.options.time.format);
-        if (!twelve) return `${Qt.formatTime(new Date(a), Config.options.time.format)} – ${Qt.formatTime(new Date(b), Config.options.time.format)}`;
+        const twelve = DateTime.is12Hour;
+        const showAmPm = DateTime.showAmPm;
+        if (!twelve || !showAmPm) return `${Qt.formatTime(new Date(a), DateTime.effectiveTimeFormat)} – ${Qt.formatTime(new Date(b), DateTime.effectiveTimeFormat)}`;
         const hm = ms => { const d = new Date(ms); return d.getMinutes() ? `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, "0")}` : `${d.getHours() % 12 || 12}`; };
         const ap = ms => new Date(ms).getHours() < 12 ? "AM" : "PM";
         return ap(a) === ap(b) ? `${hm(a)} – ${hm(b)} ${ap(b)}` : `${hm(a)} ${ap(a)} – ${hm(b)} ${ap(b)}`;
@@ -1160,7 +1161,7 @@ Item {
                 StyledText {
                     y: 44
                     x: -width / 2
-                    text: Qt.formatTime(new Date(2000, 0, 1, parent.h % 24), /a/i.test(Config.options.time.format) ? "h ap" : "HH")
+                    text: Qt.formatTime(new Date(2000, 0, 1, parent.h % 24), DateTime.is12Hour ? (DateTime.showAmPm ? "h ap" : "h") : "HH")
                     font.pixelSize: 11
                     color: Appearance.colors.colSubtextGlass
                 }

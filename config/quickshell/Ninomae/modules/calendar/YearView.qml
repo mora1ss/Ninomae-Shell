@@ -211,7 +211,7 @@ Item {
                         width: Math.min(implicitWidth, cardColumn.width - 14)
                         elide: Text.ElideRight
                         text: parent.modelData.allDay ? (parent.modelData.label ?? parent.modelData.title)
-                            : `${Qt.formatTime(new Date(parent.modelData.start), Config.options.time.format)}  ${parent.modelData.label ?? parent.modelData.title}`
+                            : `${Qt.formatTime(new Date(parent.modelData.start), DateTime.effectiveTimeFormat)}  ${parent.modelData.label ?? parent.modelData.title}`
                         font.pixelSize: Appearance.font.pixelSize.smaller
                         color: Appearance.colors.colOnTooltip
                     }

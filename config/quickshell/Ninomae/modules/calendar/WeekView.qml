@@ -104,8 +104,8 @@ Item {
     readonly property int toHour: Math.min(24, blocks.reduce((h, p) => { const e = new Date(p.event.end); return Math.max(h, e.getHours() + (e.getMinutes() ? 1 : 0) || 24); }, 22))
     function hourOf(ms) { const x = new Date(ms); return x.getHours() + x.getMinutes() / 60; }
     function endHour(e) { return e.end - e.first >= 86400000 ? 24 : hourOf(e.end); } // Ending at midnight: 24
-    function hourLabel(h) { return Qt.formatTime(new Date(2000, 0, 1, h % 24), /AP/i.test(Config.options.time.format) ? "h AP" : "HH:mm"); }
-    function time(ms) { return Qt.formatTime(new Date(ms), Config.options.time.format); }
+    function hourLabel(h) { return Qt.formatTime(new Date(2000, 0, 1, h % 24), DateTime.is12Hour ? (DateTime.showAmPm ? "h AP" : "h") : "HH:mm"); }
+    function time(ms) { return Qt.formatTime(new Date(ms), DateTime.effectiveTimeFormat); }
     readonly property bool twelve: /AP/i.test(Config.options.time.format)
     function hm(ms) { const d = new Date(ms); return d.getMinutes() ? `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, "0")}` : `${d.getHours() % 12 || 12}`; }
     function ap(ms) { return new Date(ms).getHours() < 12 ? "AM" : "PM"; }

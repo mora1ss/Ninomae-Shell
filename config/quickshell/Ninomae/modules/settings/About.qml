@@ -26,7 +26,9 @@ ContentPage {
         if (!i.processor) return [];
         const list = (what, extra) => [what, ...extra.filter(e => e)].join(", ");
         const card = i.graphics[0], screen = i.screens[0], cut = i.kernel.indexOf("-");
-        const on = new Date(i.booted * 1000), clock = Qt.locale().toString(on, Config.options.time.format);
+        const rawFormat = Config.options.time.format;
+        const fmt = (DateTime.is12Hour && !(Config.options?.time?.showAmPm ?? true)) ? DateTime.formatWithoutAmPm(rawFormat) : rawFormat;
+        const on = new Date(i.booted * 1000), clock = Qt.locale().toString(on, fmt);
         const sameDay = on.toDateString() === new Date(DateTime.clock.date).toDateString();
         return [
             { symbol: "memory", name: i.processor.name, line: list(Translation.tr("Processor"), [i.processor.cores > 0 ? Translation.tr("%1 cores").arg(i.processor.cores) : ""]) },

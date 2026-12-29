@@ -565,7 +565,7 @@ Singleton {
         }
     }
     function reminderBody(e, start, now) {
-        const time = Qt.formatTime(new Date(start), Config.options.time.format);
+        const time = Qt.formatTime(new Date(start), DateTime.effectiveTimeFormat);
         const when = e.allDay ? (sameDay(new Date(start), new Date(now)) ? Translation.tr("Today") : Translation.tr("All day, %1").arg(Qt.formatDate(new Date(start), "ddd d MMM")))
             : start - now > 60000 ? Translation.tr("Starts at %1, in %2").arg(time).arg(soon(start - now))
             : start - now > -60000 ? Translation.tr("Starts now, %1").arg(time)
